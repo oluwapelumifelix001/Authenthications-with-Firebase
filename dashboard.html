@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+    <div id="show">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKQAAACUCAMAAAAqEXLeAAAAZlBMVEUAAAAJCQkFBQV+fn4WFhZjY2MQEBB7e3slJSUNDQ0TExMyMjI6OjpISEh0dHQgICCJiYlWVlYqKiobGxtbW1tpaWlCQkJRUVGSkpKvr6+enp7x8fGYmJjAwMCoqKj4+PjQ0NDh4eGWNl8EAAADJUlEQVR4nO2Y63LbIBBGVwgEEgKhu6worvv+L9lFtuM407S/KtOZ78wEOaAkJwvLjQgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPjfcN2rDf7M1HLx48JFJl6s8j3rW0fi7Z2obMpXu3xL+5ZfJWWfZiTVwsXlvSeWzEzFPW7Si6b+uUrK33yUrJqMHW16krRctr65BPItNZKKxshXG/2GcrksZE38KERmuuQcrebJR4blI12E6XlUFn32SqsvuNP7WUlRPGoEZX3XmZQkSar1fbWfaypWLCi1mWgYzedvy7747s3XIW5fDyohyoRC2W0L0z5XNtZY26UTzl4HrfX0XNnYjodlOpH8b2ha9ZQ4lUlqkoxYlS+++VxTdrVtkursOoSx4xXmUcNRlJ216eQNZ87EXS2H4bEs1jGKlUwqlEwxeEdxySYhC+pq89efeAHsWGZDzRshYa3I2DK1MPIeI3eCatWRq8nUkkozydTSm8W4GGaKkkXNew3RJOe4Y5UlwZI8Iov0+vrG1PI2MkpKm1xef1DFI0OUFKVIVnInzZEIwOvp7wd/46b7/ux2UKhsba+tTXzIvfm2jFtXH3hjMM7XZ8unhjBcP5/H/aGC13n78ZI6V1yGeF1Z+Tz3uTtMMlf7w62ub9S2n23ctu512hs7bPP9pXDSXJ7i1VXI69600+9/47+TXPcg6qhBSx328OrY1G7yLtnG/+HMc+d0OkzvSfK0z9tD4D2kDc0cLyjJx14vz91d0rnl+mLODX1z4OXqXZKukpwc40h2idcsPjZlD8m250EbJTcejaPP58OuC54kFUdSBO3aLQZxjySdzYckt5dRcuFv3ZTnJA5aN2+S57iFJJ/zgFv1OC4hu0m6x5icKVvmlRNH7Yml8q+XMf9OcixkJXh+abJsXjkzRv7b3N8uSmbSbi09JKle95CvXorK62MMGR9Gr3rK8mX0C6d4pfeZMc6PIzcFFYOlY+7rmPJ+l7QbNy3zYZLGzfMUZ+lJDXE1yepq1+B0adzsrotQF1tsPD0W18mxmlWb5BESAAAAAAAAAAAAAAAAAAAAAACO4xeEHSEF6JkkugAAAABJRU5ErkJggg==" alt="">
+    </div>
+    <button onclick="signOut()">Sign Out</button>
+
+        <script type="module">
+        import { initializeApp,} from "https://www.gstatic.com/firebasejs/12.2.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged ,signOut } from "https://www.gstatic.com/firebasejs/12.2.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC__0zednDnmnrb2xe-ZQKkl5it3JsLeuI",
+            authDomain: "github-authentication-4e396.firebaseapp.com",
+            projectId: "github-authentication-4e396",
+            storageBucket: "github-authentication-4e396.firebasestorage.app",
+            messagingSenderId: "309243671965",
+            appId: "1:309243671965:web:bce4ea030849ce58fbab74",
+            measurementId: "G-0P7GJVM3HG"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                document.getElementById('show')
+                console.log( user);
+                document.getElementById("show").innerText = `  ${user.displayName} \n ${user.email}`;
+            } else {
+                document.getElementById("show").innerText = "No user is signed in.";
+                setTimeout(() => {
+                    alert("User is signed out");
+                    window.location.href = "index.html";
+                }, 2000);
+            }
+        });
+        const signOut =  () => {
+                // window.location.href = "index.html";
+                console.log('Sign out clicked');
+                signOut(auth).then(() => {
+                    console.log('User signed out');
+                    window.location.href = "index.html";
+                }).catch((error) => {
+                    console.error('Sign out error:', error);
+                });
+        };
+    </script>
+</body>
+</html>
